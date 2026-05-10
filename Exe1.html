@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercício Final</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            cursor: none;
+            overflow: hidden;
+            background-color: #f0f0f0;
+        }
+        #jogador {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body onmousemove="mover(event)" onclick="mudar()">
+
+    <img id="jogador" src="https://via.placeholder.com/50/FF0000" alt="Jogador">
+
+    <script>
+        function mover(event) {
+            let img = document.querySelector('#jogador');
+            img.style.left = (event.clientX - 25) + 'px';
+            img.style.top = (event.clientY - 25) + 'px';
+        }
+
+        function mudar() {
+            let img = document.querySelector('#jogador');
+            if (img.src.includes('FF0000')) {
+                img.src = "https://via.placeholder.com/50/0000FF";
+            } else {
+                img.src = "https://via.placeholder.com/50/FF0000";
+            }
+        }
+    </script>
+</body>
+</html>
